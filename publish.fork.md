@@ -9,7 +9,7 @@
    npm run pack:avplayer
    ```
 
-   成功后生成 `.npm-release/libmedia/` 发布目录和 `.npm-release/cbingb666-libmedia-1.3.3.tgz`。脚本检查 ESM 语法、Wasm 文件头、包名、版本及打包文件清单。
+   成功后生成 `.npm-release/libmedia/` 发布目录和 `.npm-release/cbingb666-libmedia-1.3.4.tgz`。脚本检查 ESM 语法、Wasm 文件头、包名、版本及打包文件清单。
    Wasm 直接取自仓库的 `dist/decode/`、`dist/resample/`、`dist/stretchpitch/`，保留全部现有构建变体。脚本不重新编译 Wasm。
 
 3. 发布前提交并推送对应源码，确认配置中的仓库链接可访问。
@@ -29,7 +29,7 @@
 6. 检查 registry 上的版本：
 
    ```bash
-   npm view @cbingb666/libmedia@1.3.3 version --registry=https://registry.npmjs.org/
+   npm view @cbingb666/libmedia@1.3.4 version --registry=https://registry.npmjs.org/
    ```
 
 `pack:avplayer` 仅构建和打包，实际发布由第 5 步执行。同一个已发布的版本不能重复使用。
@@ -37,7 +37,7 @@
 临时覆盖版本或 registry 时使用以下参数。这些参数不会改写配置文件：
 
 ```bash
-npm run pack:avplayer -- --version=1.3.4-beta.1
+npm run pack:avplayer -- --version=1.3.5-beta.1
 npm run pack:avplayer -- --registry=https://npm.example.com/
 ```
 
@@ -72,7 +72,7 @@ const player = new AVPlayer({
 ```
 
 `wasmBaseUrl` 指向 `decode/`、`resample/`、`stretchpitch/` 的父级 URL。
-也可使用 `https://cdn.jsdelivr.net/npm/@cbingb666/libmedia@1.3.3/wasm`，或通过 `getWasm` 指定每个资源。
+也可使用 `https://cdn.jsdelivr.net/npm/@cbingb666/libmedia@1.3.4/wasm`，或通过 `getWasm` 指定每个资源。
 请显式配置资源地址；省略时播放器仍使用上游默认地址。浏览器按需加载 Wasm，安装 npm 包本身不会部署静态文件。
 包的 `wasm/*` 子路径可供构建工具解析资源。当前不包含编码器和缩放器资源。
 
