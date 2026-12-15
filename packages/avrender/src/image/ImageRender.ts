@@ -182,7 +182,7 @@ export default abstract class ImageRender {
     return this.videoHeight
   }
 
-  public destroy() {
+  public destroy(): void | Promise<void> {
     this.canvas = null
     this.destroyed = true
   }
